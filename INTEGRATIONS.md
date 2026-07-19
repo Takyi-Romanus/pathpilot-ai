@@ -2,6 +2,23 @@
 
 Use this as a safe credential-gathering checklist. Add real values only to `.env.local`, Vercel project environment variables, or the provider dashboard. Keep `.env.example` as placeholders.
 
+## Current Implementation Status
+
+Only these variables are consumed by the app today:
+
+| Variable | Used in | Status |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | `app/api/generate-roadmap/route.ts`, `app/api/mentor/route.ts` | Enables live AI generation. Without it, the app uses fallback demo data. |
+| `OPENAI_MODEL` | `app/api/generate-roadmap/route.ts`, `app/api/mentor/route.ts` | Optional model override. |
+
+Everything else in `.env.example` is a planned integration hook. Add those values as you decide which feature to implement next.
+
+Run this any time you update `.env.local`:
+
+```bash
+pnpm check:env
+```
+
 ## Highest Priority
 
 | Service | Credentials/config to gather | Purpose | How it improves PathPilot |

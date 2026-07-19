@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PathPilot AI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="PathPilot AI home">
+        <span class="brand-mark">P</span>
+        <span>PathPilot AI</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#login" data-auth-hidden>Log in</a>
+        <a class="nav-cta" href="#signup" data-auth-hidden>Sign up</a>
+        <a href="#onboarding" data-auth-visible>Edit profile</a>
+        <button class="nav-cta" type="button" data-action="signout" data-auth-visible>Sign out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero view" id="home-view">
+        <div class="hero-content">
+          <p class="eyebrow">Education track demo</p>
+          <h1>PathPilot AI</h1>
+          <p>
+            An AI academic and career navigator that turns a student profile into a
+            practical roadmap for courses, resources, internships, hackathons, and careers.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#signup">Create roadmap</a>
+            <button class="button secondary" type="button" data-action="demo">Use demo student</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-band">
+        <article>
+          <span>01</span>
+          <h2>Profile</h2>
+          <p>Capture university, country, program, interests, and career goal.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Roadmap</h2>
+          <p>Generate a semester plan with skills, resources, milestones, and assumptions.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Mentor</h2>
+          <p>Ask follow-up questions that use the student's roadmap and profile context.</p>
+        </article>
+      </section>
+
+      <section class="auth-shell view" id="login-view" hidden>
+        <form class="auth-card" id="login-form">
+          <p class="eyebrow">Welcome back</p>
+          <h1>Log in</h1>
+          <label>
+            Email
+            <input autocomplete="email" name="email" required type="email" value="sarah@example.com" />
+          </label>
+          <label>
+            Password
+            <input autocomplete="current-password" name="password" required type="password" value="pathpilot-demo" />
+          </label>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="button primary" type="submit">Log in</button>
+          <button class="button secondary" type="button" data-action="demo">Continue with demo student</button>
+          <p class="small-copy">New here? <a href="#signup">Create an account</a></p>
+        </form>
+      </section>
+
+      <section class="auth-shell view" id="signup-view" hidden>
+        <form class="auth-card" id="signup-form">
+          <p class="eyebrow">Start planning</p>
+          <h1>Create account</h1>
+          <label>
+            Name
+            <input autocomplete="name" name="name" required />
+          </label>
+          <label>
+            Email
+            <input autocomplete="email" name="email" required type="email" />
+          </label>
+          <label>
+            Password
+            <input autocomplete="new-password" minlength="6" name="password" required type="password" />
+          </label>
+          <p class="form-error" id="signup-error" role="alert"></p>
+          <button class="button primary" type="submit">Create account</button>
+          <p class="small-copy">Already have an account? <a href="#login">Log in</a></p>
+        </form>
+      </section>
+
+      <section class="workspace view" id="onboarding-view" hidden>
+        <div class="workspace-copy">
+          <p class="eyebrow">Student profile</p>
+          <h1>Tell PathPilot where you are headed.</h1>
+          <p>This profile becomes the context for the roadmap, resources, internships, and mentor chat.</p>
+        </div>
+        <form class="panel profile-form" id="profile-form">
+          <label>
+            Name
+            <input name="name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" required type="email" />
+          </label>
+          <label>
+            University
+            <input name="university" required />
+          </label>
+          <label>
+            Country
+            <input name="country" required />
+          </label>
+          <label>
+            Degree or program
+            <input name="program" required />
+          </label>
+          <label>
+            Graduation year
+            <input name="graduationYear" />
+          </label>
+          <label>
+            Interests
+            <textarea name="interests"></textarea>
+          </label>
+          <label>
+            Career goal
+            <input name="careerGoal" />
+          </label>
+          <button class="button primary" type="submit">Save profile</button>
+        </form>
+      </section>
+
+      <section class="dashboard view" id="dashboard-view" hidden>
+        <aside class="panel">
+          <h2>Student Profile</h2>
+          <form class="profile-form" id="dashboard-profile-form"></form>
+        </aside>
+        <section class="dashboard-main">
+          <div class="status-strip" id="summary-strip"></div>
+          <article class="panel" id="plan-summary"></article>
+          <div class="tabs" id="tabs"></div>
+          <div id="tab-content"></div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      window.PATHPILOT_API_BASE =
+        window.PATHPILOT_API_BASE || (window.location.protocol === "file:" ? "http://localhost:3000" : "");
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>

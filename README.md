@@ -25,21 +25,33 @@ PathPilot AI is an AI-powered academic and career navigator for incoming univers
 - `/login` - demo login and quick demo account access
 - `/onboarding` - protected student profile setup
 - `/dashboard` - protected roadmap and mentor dashboard
+- `/api/generate-roadmap` - Next.js route that generates the structured roadmap
+- `/api/mentor` - Next.js route that answers follow-up mentor questions
 
 ## Local Setup
+
+From the repository root, run:
 
 ```bash
 pnpm install
 cp .env.example .env.local
+pnpm check:env
 pnpm dev
 ```
 
-Set `OPENAI_API_KEY` in `.env.local` for live OpenAI generation. Without an API key, the app uses polished demo fallback data so the judging walkthrough still works. See [INTEGRATIONS.md](./INTEGRATIONS.md) for the full API and service checklist.
+Then open http://localhost:3000.
+
+- The Next.js app serves the main UI and the `/api/generate-roadmap` and `/api/mentor` endpoints.
+- The standalone HTML demo in [frontend](./frontend/) is wired to those same API routes. Keep the Next.js dev server running if you open the static frontend file directly.
+- Set `OPENAI_API_KEY` in `.env.local` for live OpenAI generation. Without it, the app uses built-in demo fallback data so the judging walkthrough still works.
+
+- See [SETUP.md](./SETUP.md) for staged local, hackathon, and deployment setup.
+- See [INTEGRATIONS.md](./INTEGRATIONS.md) for the full API/service checklist and where to retrieve credentials.
 
 On this Windows Codex workspace, use the bundled runtime if Node is not on your global `PATH`:
 
 ```powershell
-$env:PATH='C:\Users\takyi\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;C:\Users\takyi\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin;' + $env:PATH
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-pnpm.ps1
 pnpm dev
 ```
 
@@ -48,6 +60,14 @@ pnpm dev
 ```bash
 pnpm build
 ```
+
+## Environment Check
+
+```bash
+pnpm check:env
+```
+
+This checks `.env.local` for missing values and placeholders without printing secret values.
 
 ## What Is Implemented
 
